@@ -43,8 +43,8 @@ Node 22 minimum (voir `engines` dans `package.json`).
 2. Avant de déployer, **Environment Variables** : ajouter `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`
    (environnements Production et Preview). Si elles sont ajoutées après coup, relancer un déploiement (*Redeploy*).
 3. Supabase > **Authentication > URL Configuration** :
-   - **Site URL** : l'adresse de production (ex. `https://mw4-camo-tracker.vercel.app`) ;
-   - **Redirect URLs** : la même adresse, et `https://*-<ton-compte>.vercel.app/**` pour les déploiements de preview.
+   - **Site URL** : l'adresse de production, `https://mw4-camo-tracker-seven.vercel.app` ;
+   - **Redirect URLs** : la même adresse, et `https://*-jrd8.vercel.app/**` pour les déploiements de preview.
 
 Ensuite, chaque `git push` sur `main` redéploie la production ; les autres branches créent des previews.
 
