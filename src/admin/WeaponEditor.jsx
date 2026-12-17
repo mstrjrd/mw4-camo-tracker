@@ -17,7 +17,7 @@ import { supabase } from '@/lib/supabase';
 import { DV, DV_TEXT } from '../constants';
 import { slugify, toRow, useCatalog, weaponImage } from '../catalog';
 
-const BUCKET = 'weapon-images';
+export const BUCKET = 'weapon-images';
 // 0 = arme de base, then Saison 1 … 6
 const MAX_SEASON = 6;
 const SEASON_OPTIONS = Array.from({ length: MAX_SEASON + 1 }, (_, i) => i);

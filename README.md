@@ -48,7 +48,19 @@ Node 22 minimum (voir `engines` dans `package.json`).
 
 Ensuite, chaque `git push` sur `main` redéploie la production ; les autres branches créent des previews.
 
+## Nouvelles armes (import codmunity)
+
+Dans l'administration, **Importer depuis codmunity** compare le catalogue avec codmunity.gg et propose :
+
+- les **nouvelles armes** : nom, catégorie, saison (déduite de codmunity, sinon la dernière saison du catalogue),
+  image et défis Multi / DMZ / Warzone traduits en français ;
+- les **images manquantes** des armes déjà au catalogue.
+
+On coche ce qu'on veut ajouter, puis **Importer**. Vérifier ensuite chaque arme dans l'éditeur (saison, niveau, ordre des Spéciales).
+Les données viennent de l'API publique `codmunity.gg/api/public/camo-tracker/mw4` ; le dictionnaire français passe par
+la réécriture `/codmunity-i18n/*` (`vercel.json` en production, `vite.config.js` en local) car codmunity ne l'ouvre pas aux autres sites.
+
 ## Crédits
 
-Données des défis : Google Sheet « MW4 Camo Tracker ». Images d'armes : codmunity.gg.
+Données des défis : Google Sheet « MW4 Camo Tracker » et codmunity.gg (nouvelles armes). Images d'armes : codmunity.gg.
 Call of Duty et Modern Warfare sont des marques d'Activision ; ce site n'est pas affilié à Activision.

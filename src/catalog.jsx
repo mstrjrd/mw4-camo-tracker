@@ -17,7 +17,7 @@ const BASE_CATEGORIES = DATA.categories.map(c => c.name);
 export const weaponImage = w => w.image || `${import.meta.env.BASE_URL}weapons/${w.id}.webp`;
 
 // codmunity.gg slugs that differ from our weapon id; null = no builds page (melee).
-const CODMUNITY_SLUGS = {
+export const CODMUNITY_SLUGS = {
   'mitrailleuse-finn': 'finn-lmg',
   'mar-09': 'mar-9',
   'oris-8-6': 'oris-86',

@@ -4,6 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/codmunity-i18n/:lang", "destination": "https://codmunity.gg/api/public/i18n/:lang" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

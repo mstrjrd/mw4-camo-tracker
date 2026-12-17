@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { AlertTriangle, ArrowLeft, Crosshair, Palette, Pencil, Plus, Trash2 } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Crosshair, Download, Palette, Pencil, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -15,6 +15,7 @@ import { pct } from '../constants';
 import { useCatalog, weaponImage } from '../catalog';
 import WeaponEditor, { dbErrorMessage } from './WeaponEditor';
 import CamoNamesPanel from './CamoNamesPanel';
+import CodmunityImport from './CodmunityImport';
 import AdminSidePanel, { CHALLENGES_PER_WEAPON, challengeCounts } from './AdminSidePanel';
 import SeasonBadge from '../components/SeasonBadge';
 import IconRail from '../components/IconRail';
@@ -102,6 +103,7 @@ export default function AdminPage({ onBack }) {
   const catalog = useCatalog();
   const [search, setSearch] = useState('');
   const [editor, setEditor] = useState({ open: false, weapon: null });
+  const [importOpen, setImportOpen] = useState(false);
   // weapons | camos
   const [section, setSection] = useState('weapons');
   const q = search.trim().toLowerCase();
@@ -124,6 +126,11 @@ export default function AdminPage({ onBack }) {
             <Button variant="ghost" size="sm" onClick={onBack} aria-label="Retour au tracker">
               <ArrowLeft /><span className="hidden md:inline">Tracker</span>
             </Button>
+            {onWeapons && (
+              <Button variant="outline" size="sm" onClick={() => setImportOpen(true)} disabled={readOnly} aria-label="Importer depuis codmunity">
+                <Download /><span className="hidden sm:inline">Importer depuis codmunity</span>
+              </Button>
+            )}
             {onWeapons && (
               <Button size="sm" onClick={() => openEditor(null)} disabled={readOnly} aria-label="Ajouter une arme">
                 <Plus /><span className="hidden sm:inline">Ajouter une arme</span>
@@ -210,6 +217,7 @@ export default function AdminPage({ onBack }) {
         weapon={editor.weapon}
         onOpenChange={open => setEditor(e => ({ ...e, open }))}
       />
+      <CodmunityImport open={importOpen} onOpenChange={setImportOpen} />
     </div>
   );
 }
